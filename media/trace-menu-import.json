@@ -1,0 +1,439 @@
+{
+ "schema": "mw-portfolio-trace/1",
+ "project": "eatlo",
+ "demo": "ai-menu-import",
+ "title": "AI menu import of a fictional menu photo, with owner review and save",
+ "captured_at": "2026-09-17",
+ "environment": "local",
+ "data_source": "fictional menu image generated for this demo; fictional local tenant; one real OpenAI call",
+ "speed": 1,
+ "time_edits": [],
+ "redactions": [
+  "image base64 payload omitted",
+  "system prompt omitted"
+ ],
+ "facts": {
+  "model_requested": "gpt-4o-mini",
+  "model_served": "gpt-4o-mini-2024-07-18",
+  "model_config": "process.env.OPENAI_MODEL || 'gpt-4o-mini' (OPENAI_MODEL not set in this run)",
+  "openai_latency_ms": 13226,
+  "prompt_tokens": 26195,
+  "completion_tokens": 1070,
+  "estimated_cost_usd": 0.0046,
+  "cost_basis": "gpt-4o-mini list price $0.15 / $0.60 per 1M input / output tokens",
+  "overall_confidence": 0.95,
+  "items_extracted": 12,
+  "items_saved": 11,
+  "categories": 3
+ },
+ "events": [
+  {
+   "t": 0,
+   "lane": "stage",
+   "id": "input",
+   "label": "Upload fictional menu photo",
+   "state": "run"
+  },
+  {
+   "t": 0,
+   "lane": "media",
+   "ref": "inputs/fictional-menu.jpg",
+   "caption": "Fictional printed menu, photographed look; one smudged price, one \"Market price\""
+  },
+  {
+   "t": 0.84,
+   "lane": "message",
+   "role": "user",
+   "text": "Owner opens admin login",
+   "status": "final"
+  },
+  {
+   "t": 3.15,
+   "lane": "latency",
+   "name": "POST /api/auth/login → 200",
+   "ms": 247
+  },
+  {
+   "t": 3.16,
+   "lane": "message",
+   "role": "user",
+   "text": "Logged in as owner",
+   "status": "final"
+  },
+  {
+   "t": 6.26,
+   "lane": "message",
+   "role": "user",
+   "text": "Opened Import Menu",
+   "status": "final"
+  },
+  {
+   "t": 7.5,
+   "lane": "message",
+   "role": "user",
+   "text": "Uploaded fictional-menu.jpg (84396 bytes, image/jpeg)",
+   "status": "final"
+  },
+  {
+   "t": 9.2,
+   "lane": "message",
+   "role": "user",
+   "text": "Clicked Parse Menu with AI",
+   "status": "final"
+  },
+  {
+   "t": 9.2,
+   "lane": "stage",
+   "id": "input",
+   "label": "Upload fictional menu photo",
+   "state": "done"
+  },
+  {
+   "t": 9.2,
+   "lane": "stage",
+   "id": "parse",
+   "label": "AI extraction",
+   "state": "run"
+  },
+  {
+   "t": 9.2,
+   "lane": "tool_call",
+   "name": "POST /api/admin/menu/import/parse",
+   "args": "{inputType:\"image\", imageMimeType:\"image/jpeg\", imageBase64:[…]}"
+  },
+  {
+   "t": 9.92,
+   "lane": "log",
+   "level": "info",
+   "text": "menu:import:parse_started inputType=image"
+  },
+  {
+   "t": 9.92,
+   "lane": "tool_call",
+   "name": "openai chat.completions",
+   "args": "model=gpt-4o-mini max_tokens=4096 input=[image_url, text] temperature=0.1"
+  },
+  {
+   "t": 23.15,
+   "lane": "tool_result",
+   "name": "openai chat.completions",
+   "ok": true,
+   "summary": "HTTP 200 model=gpt-4o-mini-2024-07-18 tokens in/out=26195/1070 finish=stop"
+  },
+  {
+   "t": 23.15,
+   "lane": "latency",
+   "name": "OpenAI round trip",
+   "ms": 13226
+  },
+  {
+   "t": 23.15,
+   "lane": "metric",
+   "key": "confidence",
+   "value": 0.95,
+   "max": 1
+  },
+  {
+   "t": 23.15,
+   "lane": "message",
+   "role": "assistant",
+   "text": "notes: Catch of the Day Fry has no price listed.",
+   "status": "final"
+  },
+  {
+   "t": 23.15,
+   "lane": "row",
+   "table": "extracted_items",
+   "cells": [
+    "Starters",
+    "Paneer Tikka",
+    "₹240",
+    "veg",
+    "medium",
+    "-"
+   ]
+  },
+  {
+   "t": 23.15,
+   "lane": "row",
+   "table": "extracted_items",
+   "cells": [
+    "Starters",
+    "Chicken 65",
+    "₹280",
+    "nonveg",
+    "hot",
+    "-"
+   ]
+  },
+  {
+   "t": 23.15,
+   "lane": "row",
+   "table": "extracted_items",
+   "cells": [
+    "Starters",
+    "Masala Papad",
+    "₹60",
+    "veg",
+    "mild",
+    "-"
+   ]
+  },
+  {
+   "t": 23.15,
+   "lane": "row",
+   "table": "extracted_items",
+   "cells": [
+    "Starters",
+    "Egg Bonda",
+    "₹170",
+    "egg",
+    "mild",
+    "-"
+   ]
+  },
+  {
+   "t": 23.15,
+   "lane": "row",
+   "table": "extracted_items",
+   "cells": [
+    "Mains",
+    "Hyderabadi Veg Biryani",
+    "₹260",
+    "veg",
+    "hot",
+    "-"
+   ]
+  },
+  {
+   "t": 23.15,
+   "lane": "row",
+   "table": "extracted_items",
+   "cells": [
+    "Mains",
+    "Chicken Dum Biryani",
+    "₹340",
+    "nonveg",
+    "hot",
+    "-"
+   ]
+  },
+  {
+   "t": 23.15,
+   "lane": "row",
+   "table": "extracted_items",
+   "cells": [
+    "Mains",
+    "Dal Tadka",
+    "₹180",
+    "veg",
+    "medium",
+    "-"
+   ]
+  },
+  {
+   "t": 23.15,
+   "lane": "row",
+   "table": "extracted_items",
+   "cells": [
+    "Mains",
+    "Butter Naan",
+    "₹50",
+    "veg",
+    "medium",
+    "Garlic +₹20"
+   ]
+  },
+  {
+   "t": 23.15,
+   "lane": "row",
+   "table": "extracted_items",
+   "cells": [
+    "Mains",
+    "Catch of the Day Fry",
+    "₹0 (no price)",
+    "nonveg",
+    "medium",
+    "-"
+   ]
+  },
+  {
+   "t": 23.15,
+   "lane": "row",
+   "table": "extracted_items",
+   "cells": [
+    "Drinks",
+    "Masala Chai",
+    "₹40",
+    "veg",
+    "mild",
+    "-"
+   ]
+  },
+  {
+   "t": 23.15,
+   "lane": "row",
+   "table": "extracted_items",
+   "cells": [
+    "Drinks",
+    "Sweet Lassi",
+    "₹90",
+    "veg",
+    "mild",
+    "-"
+   ]
+  },
+  {
+   "t": 23.15,
+   "lane": "row",
+   "table": "extracted_items",
+   "cells": [
+    "Drinks",
+    "Fresh Lime Soda",
+    "₹70",
+    "veg",
+    "mild",
+    "-"
+   ]
+  },
+  {
+   "t": 23.15,
+   "lane": "check",
+   "name": "per-item confidence scores",
+   "result": "fail",
+   "reason": "app returns one overall confidence for the whole menu, not per item"
+  },
+  {
+   "t": 23.15,
+   "lane": "check",
+   "name": "\"Market price\" item sent to review",
+   "target": "Catch of the Day Fry",
+   "result": "pass",
+   "reason": "model note shown as a warning banner; price returned as ₹0"
+  },
+  {
+   "t": 23.15,
+   "lane": "check",
+   "name": "smudged price \"1?0\" flagged",
+   "target": "Egg Bonda",
+   "result": "fail",
+   "reason": "read as ₹170 with no warning"
+  },
+  {
+   "t": 23.15,
+   "lane": "check",
+   "name": "garlic add-on captured as modifier",
+   "target": "Butter Naan",
+   "result": "pass",
+   "reason": "\"(+₹20 garlic)\" → modifier Garlic +₹20"
+  },
+  {
+   "t": 23.15,
+   "lane": "check",
+   "name": "server-side review gate",
+   "result": "fail",
+   "reason": "no threshold on the server; the review screen only colours the confidence pill (<60% = low)"
+  },
+  {
+   "t": 23.15,
+   "lane": "log",
+   "level": "ok",
+   "text": "menu:import:parse_complete categories=3 items=12 confidence=0.95"
+  },
+  {
+   "t": 23.16,
+   "lane": "latency",
+   "name": "POST /api/admin/menu/import/parse → 200",
+   "ms": 13240
+  },
+  {
+   "t": 23.57,
+   "lane": "message",
+   "role": "user",
+   "text": "Review & edit step shown",
+   "status": "final"
+  },
+  {
+   "t": 23.57,
+   "lane": "stage",
+   "id": "parse",
+   "label": "AI extraction",
+   "state": "done"
+  },
+  {
+   "t": 23.57,
+   "lane": "stage",
+   "id": "review",
+   "label": "Owner review",
+   "state": "run"
+  },
+  {
+   "t": 35.52,
+   "lane": "message",
+   "role": "user",
+   "text": "Confirmed replace of the 3 empty default categories",
+   "status": "final"
+  },
+  {
+   "t": 35.52,
+   "lane": "stage",
+   "id": "review",
+   "label": "Owner review",
+   "state": "done"
+  },
+  {
+   "t": 35.52,
+   "lane": "stage",
+   "id": "save",
+   "label": "Save to menu",
+   "state": "run"
+  },
+  {
+   "t": 36.29,
+   "lane": "log",
+   "level": "ok",
+   "text": "menu:import:saved categories=3 items=11 modifiers=1 replaceExisting=true"
+  },
+  {
+   "t": 36.29,
+   "lane": "check",
+   "name": "every reviewed item saved",
+   "target": "Catch of the Day Fry",
+   "result": "fail",
+   "reason": "save skips items with price ≤ 0 silently: 11 saved of 12 reviewed"
+  },
+  {
+   "t": 36.3,
+   "lane": "stage",
+   "id": "save",
+   "label": "Save to menu",
+   "state": "done"
+  },
+  {
+   "t": 36.3,
+   "lane": "metric",
+   "key": "estimated_cost_usd",
+   "value": 0.0046,
+   "unit": "USD"
+  },
+  {
+   "t": 36.3,
+   "lane": "media",
+   "ref": "screens/menu-import-review.webp",
+   "caption": "Review step: 95% confidence pill and the model note"
+  },
+  {
+   "t": 36.3,
+   "lane": "latency",
+   "name": "POST /api/admin/menu/import/save → 200",
+   "ms": 32
+  },
+  {
+   "t": 38.8,
+   "lane": "message",
+   "role": "user",
+   "text": "Menu saved",
+   "status": "final"
+  }
+ ]
+}

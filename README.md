@@ -57,6 +57,34 @@ It's built and operated solo, end-to-end: schema design, API, real-time layer, t
 ### 🛡️ Superadmin / Operator Console (`/superadmin`)
 - Provisions new restaurants, manages client billing (commission or flat monthly), tracks commission payments, and can deactivate/reactivate or hard-delete tenants — gated behind a separate secret-header auth scheme, deliberately kept out of the public nav
 
+## A recorded run
+
+Captured on 17 September 2026 against a throwaway local database, with a fictional restaurant created by the provisioning CLI. Every number below is from the run's own logs.
+
+[`media/recording.mp4`](media/recording.mp4) — 62 seconds, unedited: the diner's phone on the left, the kitchen display and owner dashboard on the right, all three updating over Socket.io as one order moves through.
+
+| | |
+|---|---|
+| ![Guest cart, tracking and bill](media/screens/phone-cart-tracking-bill-gst.webp) | ![Kitchen display](media/screens/kitchen-new-order.webp) |
+| **The guest's phone**, with the bill split into CGST and SGST. | **The kitchen display**, the moment the order lands. |
+| ![Owner bill request](media/screens/owner-bill-request.webp) | ![AI menu import review](media/screens/menu-import-review.webp) |
+| **The owner dashboard**, cash bill requested. | **AI menu import**, waiting for the owner's review. |
+
+**What the run measured**
+
+- **Provisioning a new restaurant: 1.59 s** for the whole CLI session (21 prompts, answered by a script), of which **95 ms** was server time. Four tables, an owner account, and QR links, ready to use.
+- **One order, table 3:** subtotal ₹800, CGST ₹20, SGST ₹20, total ₹840, with the garlic modifier correctly included in the stored order. 10 Socket.io events observed across the `kitchen`, `admin` and `session` rooms; status changes took 11–16 ms server-side.
+- **AI menu import:** one `gpt-4o-mini` call on a photo of a fictional menu, 13.2 s round trip, 26,195 input and 1,070 output tokens, about $0.005. It extracted 12 items across 3 categories and captured the `+₹20 garlic` add-on as a modifier.
+
+**And what it exposed.** Capturing a real run found four faults that describing one would not have:
+
+- The **bill screen leaves a modifier out of its line total** — it shows "2 × Butter Naan ₹100" where the stored order correctly has ₹140. The cart and the stored order are right; only that display line is wrong.
+- The **kitchen display ignores `bill:requested`** — the event reaches the kitchen room, but the page has no handler for it.
+- The **provisioning CLI reads the restaurant id from the wrong response field**, so its follow-up call returns 400 and it falls back to printing a plain menu-import URL.
+- The **AI import read a deliberately smudged price without flagging it**, and the save step silently skipped the one item priced at ₹0, so 11 of 12 reviewed items were saved.
+
+The full event traces are in [`media/trace-order.json`](media/trace-order.json) and [`media/trace-menu-import.json`](media/trace-menu-import.json), and the measured facts with the command behind each one are in [`media/facts.json`](media/facts.json).
+
 ## Architecture Overview
 
 ```mermaid
@@ -219,7 +247,7 @@ The schema spans 16 incremental migrations (each `IF NOT EXISTS`/idempotent, so 
 
 ## API Design
 
-All routes are versionless and namespaced by audience. ~80 endpoints exist in total; the most representative are grouped below (full reference in [API_DOCUMENTATION.md](API_DOCUMENTATION.md)).
+All routes are versionless and namespaced by audience. 120 endpoints exist in total (118 router routes plus two health checks, counted from the code on 17 September 2026); the most representative are grouped below (full reference in [API_DOCUMENTATION.md](API_DOCUMENTATION.md)).
 
 **Auth** — `/api/auth`
 - `POST /login` — staff login (rate-limited)

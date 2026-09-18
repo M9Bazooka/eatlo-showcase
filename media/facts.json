@@ -1,0 +1,63 @@
+{
+  "project": "eatlo",
+  "measured_at": "2026-09-17",
+  "source": "local working tree (branch main, with uncommitted changes) and a throwaway local database",
+  "facts": [
+    {
+      "name": "database_tables",
+      "value": 25,
+      "detail": "21 created by the 16 SQL migrations + 4 more created by the backend's startup schema block (it declares 10 CREATE TABLE IF NOT EXISTS, 6 of which already exist)",
+      "command": "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE'  -- after migrations + one backend start"
+    },
+    {
+      "name": "tables_after_sql_migrations_only",
+      "value": 21,
+      "command": "same query, run right after applying database/migrations/*.sql"
+    },
+    {
+      "name": "api_endpoints",
+      "value": 120,
+      "detail": "118 router routes (admin 60, superadmin 19, kitchen 16, public 13, auth 8, ratings 1, webhooks 1) + GET /health + GET /api/health. Includes alias pairs, e.g. PUT and PATCH for the same resource.",
+      "command": "grep -cE \"router\\.(get|post|put|patch|delete)\\(\" backend/src/routes/*.js ; grep -nE \"app\\.(get|post|put|patch|delete)\\(['\\\"]\" backend/server.js"
+    },
+    {
+      "name": "sql_migration_files",
+      "value": 16,
+      "detail": "plus an idempotent schema block run at every backend start (10 CREATE TABLE IF NOT EXISTS statements)",
+      "command": "ls database/migrations/*.sql | wc -l ; grep -c \"CREATE TABLE IF NOT EXISTS\" backend/server.js"
+    },
+    {
+      "name": "provisioning_api_time_ms",
+      "value": 95,
+      "detail": "server-side time of POST /api/superadmin/provision in the final run (the first run took 177 ms)",
+      "command": "backend http:request log line for path /provision"
+    },
+    {
+      "name": "provisioning_cli_wall_time_ms",
+      "value": 1594,
+      "detail": "whole interactive CLI session with 21 prompts answered by a script, ~60 ms per answer; confirm-to-'Restaurant created' took 134 ms",
+      "command": "node scripts/03-provision.js (timestamps every prompt/answer/output line)"
+    },
+    {
+      "name": "ai_import_model",
+      "value": "gpt-4o-mini",
+      "detail": "OpenAI Chat Completions; code default when OPENAI_MODEL is unset; the API reported the served snapshot as gpt-4o-mini-2024-07-18",
+      "command": "outbound request observer preloaded into the backend (node --require), recorded requested and returned model"
+    },
+    {
+      "name": "tests",
+      "value": "none",
+      "detail": "0 test files, no test script in backend or frontend package.json, no CI config; collected 0 / passed 0 / failed 0 / skipped 0",
+      "command": "find . -name '*.test.*' -o -name '*.spec.*' -o -name __tests__ (excluding node_modules) ; grep '\"test\"' */package.json"
+    }
+  ],
+  "integrations": [
+    { "name": "Razorpay payments", "status": "built, env-gated, not configured locally", "evidence": "order + signature verification + webhook route exist; returns 503 without RAZORPAY_KEY_ID/SECRET; not exercised in this demo (cash bill used)" },
+    { "name": "Razorpay Route payouts", "status": "partial", "evidence": "linked-account creation exists; a transfer of the full amount is attached only when the restaurant payout account is 'activated'; no commission split in the transfer" },
+    { "name": "Cloudinary", "status": "built, env-gated", "evidence": "upload-image / upload-logo routes; 503 without CLOUDINARY_* variables" },
+    { "name": "Thermal printing", "status": "browser print only", "evidence": "bill text rendered into a hidden iframe and window.print() (58/80 mm width setting); no ESC/POS, USB, serial or Bluetooth; the KOT print page requests an order without a session token and gets 401" },
+    { "name": "WhatsApp notifications", "status": "stub", "evidence": "no provider or API; the dashboard builds wa.me deep links for a person to send manually" },
+    { "name": "Sentry", "status": "backend only, env-gated", "evidence": "initialised in the backend when SENTRY_DSN is set; no Sentry in the frontend" },
+    { "name": "Email", "status": "env-gated", "evidence": "Resend/SMTP when configured, otherwise logged only (email:dev_mode lines in this run)" }
+  ]
+}

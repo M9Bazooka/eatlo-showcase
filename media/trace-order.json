@@ -1,0 +1,935 @@
+{
+ "schema": "mw-portfolio-trace/1",
+ "project": "eatlo",
+ "demo": "table-order",
+ "title": "One table order from a phone QR scan to the kitchen display and the owner dashboard",
+ "captured_at": "2026-09-17",
+ "environment": "local",
+ "data_source": "fresh local database; fictional tenant created by the provisioning CLI; menu from the real AI import in trace-menu-import.json",
+ "speed": 1,
+ "time_edits": [
+  {
+   "at": 3.2,
+   "removed_s": 10.8,
+   "reason": "idle gap between steps"
+  }
+ ],
+ "redactions": [
+  "fictional phone number -> [demo phone]",
+  "fictional GSTIN -> [demo GSTIN]",
+  "fictional staff emails -> [owner email]/[kitchen email]",
+  "local URLs -> {web} / {api}",
+  "customer session tokens -> session:{token}",
+  "database UUIDs -> stable short labels (order_1, table_1 ...)"
+ ],
+ "facts": {
+  "provision_api_ms": 95,
+  "provision_cli_wall_ms": 1594,
+  "provision_cli_note": "wall time includes ~60 ms scripted typing per prompt (21 prompts)",
+  "order_subtotal": "₹800.00",
+  "cgst": "₹20.00",
+  "sgst": "₹20.00",
+  "order_total": "₹840.00",
+  "gst_rate_pct": 5,
+  "socket_events_observed": 10,
+  "frontend": "production build (vite build) served locally"
+ },
+ "events": [
+  {
+   "t": 0,
+   "lane": "stage",
+   "id": "provision",
+   "label": "Provision tenant with CLI",
+   "state": "run"
+  },
+  {
+   "t": 0,
+   "lane": "tool_call",
+   "name": "scripts/provision.js",
+   "args": "interactive menu, answers typed by a driver script"
+  },
+  {
+   "t": 0.21,
+   "lane": "log",
+   "level": "info",
+   "text": "? Restaurant name → Copper Lantern Kitchen"
+  },
+  {
+   "t": 0.27,
+   "lane": "log",
+   "level": "info",
+   "text": "? Slug → copper-lantern"
+  },
+  {
+   "t": 0.33,
+   "lane": "log",
+   "level": "info",
+   "text": "? City → Hyderabad"
+  },
+  {
+   "t": 0.39,
+   "lane": "log",
+   "level": "info",
+   "text": "? State → Telangana"
+  },
+  {
+   "t": 0.45,
+   "lane": "log",
+   "level": "info",
+   "text": "? Address → 12 Demo Street, Sample Nagar"
+  },
+  {
+   "t": 0.52,
+   "lane": "log",
+   "level": "info",
+   "text": "? Phone → [demo phone]"
+  },
+  {
+   "t": 0.58,
+   "lane": "log",
+   "level": "info",
+   "text": "? GSTIN → [demo GSTIN]"
+  },
+  {
+   "t": 0.64,
+   "lane": "log",
+   "level": "info",
+   "text": "? GST Rate → 5"
+  },
+  {
+   "t": 0.7,
+   "lane": "log",
+   "level": "info",
+   "text": "? Is AC restaurant? → n"
+  },
+  {
+   "t": 0.76,
+   "lane": "log",
+   "level": "info",
+   "text": "? Owner name → Asha Demo"
+  },
+  {
+   "t": 0.83,
+   "lane": "log",
+   "level": "info",
+   "text": "? Owner email → [owner email]"
+  },
+  {
+   "t": 0.89,
+   "lane": "log",
+   "level": "info",
+   "text": "? Password → [password]"
+  },
+  {
+   "t": 1.01,
+   "lane": "log",
+   "level": "info",
+   "text": "? Commission per order in ₹ → 10"
+  },
+  {
+   "t": 1.07,
+   "lane": "log",
+   "level": "info",
+   "text": "? Number of tables → 4"
+  },
+  {
+   "t": 1.13,
+   "lane": "log",
+   "level": "info",
+   "text": "? Sections → (blank)"
+  },
+  {
+   "t": 1.2,
+   "lane": "log",
+   "level": "info",
+   "text": "? Trial days → 14"
+  },
+  {
+   "t": 1.25,
+   "lane": "log",
+   "level": "info",
+   "text": "? Internal notes → portfolio demo tenant"
+  },
+  {
+   "t": 1.38,
+   "lane": "log",
+   "level": "info",
+   "text": "? Proceed? → y"
+  },
+  {
+   "t": 1.5,
+   "lane": "log",
+   "level": "ok",
+   "text": "superadmin:provisioned slug=copper-lantern tables=4 billing=commission"
+  },
+  {
+   "t": 1.51,
+   "lane": "log",
+   "level": "info",
+   "text": "email:dev_mode (not sent, no mail provider): \"Welcome to Eatlo — Copper Lantern Kitchen is ready!\""
+  },
+  {
+   "t": 1.51,
+   "lane": "log",
+   "level": "ok",
+   "text": "✓ Restaurant created"
+  },
+  {
+   "t": 1.51,
+   "lane": "log",
+   "level": "ok",
+   "text": "✓ 4 tables created"
+  },
+  {
+   "t": 1.51,
+   "lane": "log",
+   "level": "ok",
+   "text": "✓ Owner account created"
+  },
+  {
+   "t": 1.51,
+   "lane": "log",
+   "level": "ok",
+   "text": "✓ 3 default categories created"
+  },
+  {
+   "t": 1.51,
+   "lane": "log",
+   "level": "ok",
+   "text": "✓ Client record created"
+  },
+  {
+   "t": 1.51,
+   "lane": "log",
+   "level": "info",
+   "text": "○ Add menu items (owner does this from admin panel)"
+  },
+  {
+   "t": 1.51,
+   "lane": "log",
+   "level": "info",
+   "text": "○ Print and laminate QR codes"
+  },
+  {
+   "t": 1.51,
+   "lane": "log",
+   "level": "info",
+   "text": "○ Train kitchen staff on kitchen display"
+  },
+  {
+   "t": 1.51,
+   "lane": "log",
+   "level": "info",
+   "text": "○ Run first test order"
+  },
+  {
+   "t": 1.51,
+   "lane": "log",
+   "level": "info",
+   "text": "QR Table 1 {web}/r/copper-lantern/table/1"
+  },
+  {
+   "t": 1.51,
+   "lane": "log",
+   "level": "info",
+   "text": "QR Table 2 {web}/r/copper-lantern/table/2"
+  },
+  {
+   "t": 1.51,
+   "lane": "log",
+   "level": "info",
+   "text": "QR Table 3 {web}/r/copper-lantern/table/3"
+  },
+  {
+   "t": 1.51,
+   "lane": "log",
+   "level": "info",
+   "text": "QR Table 4 {web}/r/copper-lantern/table/4"
+  },
+  {
+   "t": 1.51,
+   "lane": "latency",
+   "name": "POST /provision → 201",
+   "ms": 95
+  },
+  {
+   "t": 1.58,
+   "lane": "log",
+   "level": "warn",
+   "text": "Menu import: {web}/admin/menu/import (fallback URL: provision-token call failed)"
+  },
+  {
+   "t": 1.58,
+   "lane": "latency",
+   "name": "POST /provision-token → 400",
+   "ms": 1
+  },
+  {
+   "t": 1.58,
+   "lane": "log",
+   "level": "warn",
+   "text": "CLI sent restaurantId from the wrong response field → 400 \"restaurantId required\""
+  },
+  {
+   "t": 1.59,
+   "lane": "stage",
+   "id": "provision",
+   "label": "Provision tenant with CLI",
+   "state": "warn"
+  },
+  {
+   "t": 1.59,
+   "lane": "metric",
+   "key": "cli_wall_time",
+   "value": 1594,
+   "unit": "ms"
+  },
+  {
+   "t": 2.79,
+   "lane": "latency",
+   "name": "POST /login → 200",
+   "ms": 64
+  },
+  {
+   "t": 2.86,
+   "lane": "stage",
+   "id": "setup",
+   "label": "Setup: menu from Trace 2 + kitchen login",
+   "state": "run"
+  },
+  {
+   "t": 2.86,
+   "lane": "log",
+   "level": "ok",
+   "text": "menu:import:saved categories=3 items=11 modifiers=1 (replayed from the real AI import)"
+  },
+  {
+   "t": 2.86,
+   "lane": "latency",
+   "name": "POST /menu/import/save → 200",
+   "ms": 63
+  },
+  {
+   "t": 3.06,
+   "lane": "latency",
+   "name": "POST /login → 200",
+   "ms": 60
+  },
+  {
+   "t": 3.08,
+   "lane": "log",
+   "level": "info",
+   "text": "email:dev_mode (not sent, no mail provider): \"You've been invited to join Copper Lantern Kitchen on Eatlo\""
+  },
+  {
+   "t": 3.08,
+   "lane": "latency",
+   "name": "POST /staff → 201",
+   "ms": 8
+  },
+  {
+   "t": 3.23,
+   "lane": "log",
+   "level": "ok",
+   "text": "auth:invite_accepted role=kitchen"
+  },
+  {
+   "t": 3.23,
+   "lane": "stage",
+   "id": "setup",
+   "label": "Setup: menu from Trace 2 + kitchen login",
+   "state": "done"
+  },
+  {
+   "t": 3.23,
+   "lane": "latency",
+   "name": "POST /accept-invite → 200",
+   "ms": 106
+  },
+  {
+   "t": 4.69,
+   "lane": "stage",
+   "id": "order",
+   "label": "Table 3 order: phone → kitchen → owner",
+   "state": "run"
+  },
+  {
+   "t": 6.15,
+   "lane": "log",
+   "level": "info",
+   "text": "socket:joined role=owner room=restaurant:{id}:admin"
+  },
+  {
+   "t": 6.16,
+   "lane": "log",
+   "level": "info",
+   "text": "socket:joined role=owner room=restaurant:{id}:admin"
+  },
+  {
+   "t": 6.54,
+   "lane": "message",
+   "role": "agent",
+   "text": "[admin] Owner dashboard open",
+   "status": "final"
+  },
+  {
+   "t": 6.54,
+   "lane": "message",
+   "role": "agent",
+   "text": "[kitchen] Kitchen display open",
+   "status": "final"
+  },
+  {
+   "t": 6.65,
+   "lane": "log",
+   "level": "info",
+   "text": "socket:joined role=kitchen room=restaurant:{id}:kitchen"
+  },
+  {
+   "t": 6.66,
+   "lane": "log",
+   "level": "info",
+   "text": "socket:joined role=kitchen room=restaurant:{id}:kitchen"
+  },
+  {
+   "t": 8.34,
+   "lane": "log",
+   "level": "info",
+   "text": "socket:joined role=kitchen room=restaurant:{id}:kitchen"
+  },
+  {
+   "t": 8.34,
+   "lane": "log",
+   "level": "info",
+   "text": "socket:joined role=owner room=restaurant:{id}:admin"
+  },
+  {
+   "t": 8.34,
+   "lane": "log",
+   "level": "info",
+   "text": "observer joined restaurant:{id}:kitchen"
+  },
+  {
+   "t": 8.34,
+   "lane": "log",
+   "level": "info",
+   "text": "socket:joined role=customer room=restaurant:{id}"
+  },
+  {
+   "t": 8.34,
+   "lane": "log",
+   "level": "info",
+   "text": "observer joined restaurant:{id}:admin"
+  },
+  {
+   "t": 9.84,
+   "lane": "message",
+   "role": "user",
+   "text": "[phone] Guest scans QR for table 3",
+   "status": "final"
+  },
+  {
+   "t": 10,
+   "lane": "socket",
+   "event": "table:updated",
+   "rooms": [
+    "restaurant:{id}:admin"
+   ],
+   "summary": "table 3 status=occupied"
+  },
+  {
+   "t": 10.01,
+   "lane": "latency",
+   "name": "[phone] POST /api/session/start → 200",
+   "ms": 21
+  },
+  {
+   "t": 14.32,
+   "lane": "message",
+   "role": "user",
+   "text": "[phone] Menu opened",
+   "status": "final"
+  },
+  {
+   "t": 14.33,
+   "lane": "log",
+   "level": "info",
+   "text": "socket:joined role=customer room=session:{token}"
+  },
+  {
+   "t": 14.33,
+   "lane": "log",
+   "level": "info",
+   "text": "observer joined session:{token}"
+  },
+  {
+   "t": 14.36,
+   "lane": "log",
+   "level": "info",
+   "text": "socket:joined role=customer room=restaurant:{id}"
+  },
+  {
+   "t": 14.38,
+   "lane": "latency",
+   "name": "[phone] GET /api/menu/copper-lantern → 200",
+   "ms": 40
+  },
+  {
+   "t": 14.48,
+   "lane": "log",
+   "level": "info",
+   "text": "socket:joined role=customer room=restaurant:{id}"
+  },
+  {
+   "t": 18.37,
+   "lane": "state",
+   "entity": "cart",
+   "field": "Paneer Tikka",
+   "value": "×1"
+  },
+  {
+   "t": 21.87,
+   "lane": "state",
+   "entity": "cart",
+   "field": "Chicken Dum Biryani",
+   "value": "×1"
+  },
+  {
+   "t": 27.96,
+   "lane": "state",
+   "entity": "cart",
+   "field": "Butter Naan",
+   "value": "×2 + Garlic"
+  },
+  {
+   "t": 32.64,
+   "lane": "state",
+   "entity": "cart",
+   "field": "Masala Chai",
+   "value": "×2"
+  },
+  {
+   "t": 34.49,
+   "lane": "latency",
+   "name": "[phone] POST /api/menu/combos → 200",
+   "ms": 25
+  },
+  {
+   "t": 36.34,
+   "lane": "message",
+   "role": "user",
+   "text": "[phone] Place Order tapped",
+   "status": "final"
+  },
+  {
+   "t": 37.29,
+   "lane": "socket",
+   "event": "order:new",
+   "rooms": [
+    "restaurant:{id}:kitchen",
+    "restaurant:{id}:admin"
+   ],
+   "summary": "order_1 Table 3: 1× Paneer Tikka, 1× Chicken Dum Biryani, 2× Butter Naan, 2× Masala Chai · total ₹840.00"
+  },
+  {
+   "t": 37.29,
+   "lane": "state",
+   "entity": "order",
+   "id": "order_1",
+   "field": "status",
+   "value": "pending"
+  },
+  {
+   "t": 37.29,
+   "lane": "socket",
+   "event": "waittime:updated",
+   "rooms": [
+    "session:{token}"
+   ],
+   "summary": "estimatedWaitMins=30"
+  },
+  {
+   "t": 37.3,
+   "lane": "latency",
+   "name": "[phone] POST /api/orders → 201",
+   "ms": 37
+  },
+  {
+   "t": 37.3,
+   "lane": "row",
+   "table": "order_items (as returned by POST /api/orders)",
+   "cells": [
+    "Paneer Tikka",
+    1,
+    "₹240.00",
+    "veg"
+   ]
+  },
+  {
+   "t": 37.3,
+   "lane": "row",
+   "table": "order_items (as returned by POST /api/orders)",
+   "cells": [
+    "Chicken Dum Biryani",
+    1,
+    "₹340.00",
+    "nonveg"
+   ]
+  },
+  {
+   "t": 37.3,
+   "lane": "row",
+   "table": "order_items (as returned by POST /api/orders)",
+   "cells": [
+    "Butter Naan",
+    2,
+    "₹50.00",
+    "veg"
+   ]
+  },
+  {
+   "t": 37.3,
+   "lane": "row",
+   "table": "order_items (as returned by POST /api/orders)",
+   "cells": [
+    "Masala Chai",
+    2,
+    "₹40.00",
+    "veg"
+   ]
+  },
+  {
+   "t": 37.3,
+   "lane": "log",
+   "level": "info",
+   "text": "socket:joined role=customer room=session:{token}"
+  },
+  {
+   "t": 39.98,
+   "lane": "message",
+   "role": "agent",
+   "text": "[kitchen] Confirm Order",
+   "status": "final"
+  },
+  {
+   "t": 40.95,
+   "lane": "socket",
+   "event": "order:updated",
+   "rooms": [
+    "restaurant:{id}:kitchen",
+    "restaurant:{id}:admin",
+    "session:{token}"
+   ],
+   "summary": "status → confirmed"
+  },
+  {
+   "t": 40.95,
+   "lane": "state",
+   "entity": "order",
+   "id": "order_1",
+   "field": "status",
+   "value": "confirmed"
+  },
+  {
+   "t": 40.96,
+   "lane": "latency",
+   "name": "[kitchen] PATCH /api/kitchen/orders/{order_1}/status → 200",
+   "ms": 16
+  },
+  {
+   "t": 43.95,
+   "lane": "message",
+   "role": "agent",
+   "text": "[kitchen] Start Preparing",
+   "status": "final"
+  },
+  {
+   "t": 44.88,
+   "lane": "socket",
+   "event": "order:updated",
+   "rooms": [
+    "restaurant:{id}:kitchen",
+    "restaurant:{id}:admin",
+    "session:{token}"
+   ],
+   "summary": "status → preparing"
+  },
+  {
+   "t": 44.88,
+   "lane": "state",
+   "entity": "order",
+   "id": "order_1",
+   "field": "status",
+   "value": "preparing"
+  },
+  {
+   "t": 44.88,
+   "lane": "latency",
+   "name": "[kitchen] PATCH /api/kitchen/orders/{order_1}/status → 200",
+   "ms": 15
+  },
+  {
+   "t": 49.54,
+   "lane": "message",
+   "role": "agent",
+   "text": "[kitchen] Mark Ready",
+   "status": "final"
+  },
+  {
+   "t": 50.47,
+   "lane": "socket",
+   "event": "order:updated",
+   "rooms": [
+    "restaurant:{id}:kitchen",
+    "restaurant:{id}:admin",
+    "session:{token}"
+   ],
+   "summary": "status → ready"
+  },
+  {
+   "t": 50.47,
+   "lane": "state",
+   "entity": "order",
+   "id": "order_1",
+   "field": "status",
+   "value": "ready"
+  },
+  {
+   "t": 50.48,
+   "lane": "latency",
+   "name": "[kitchen] PATCH /api/kitchen/orders/{order_1}/status → 200",
+   "ms": 12
+  },
+  {
+   "t": 53.48,
+   "lane": "message",
+   "role": "agent",
+   "text": "[kitchen] Mark Served",
+   "status": "final"
+  },
+  {
+   "t": 54.39,
+   "lane": "socket",
+   "event": "order:updated",
+   "rooms": [
+    "restaurant:{id}:kitchen",
+    "restaurant:{id}:admin",
+    "session:{token}"
+   ],
+   "summary": "status → served"
+  },
+  {
+   "t": 54.39,
+   "lane": "state",
+   "entity": "order",
+   "id": "order_1",
+   "field": "status",
+   "value": "served"
+  },
+  {
+   "t": 54.39,
+   "lane": "latency",
+   "name": "[kitchen] PATCH /api/kitchen/orders/{order_1}/status → 200",
+   "ms": 13
+  },
+  {
+   "t": 58.53,
+   "lane": "log",
+   "level": "info",
+   "text": "socket:joined role=customer room=session:{token}"
+  },
+  {
+   "t": 58.53,
+   "lane": "log",
+   "level": "info",
+   "text": "socket:joined role=customer room=session:{token}"
+  },
+  {
+   "t": 61.94,
+   "lane": "message",
+   "role": "user",
+   "text": "[phone] Request Bill tapped (cash)",
+   "status": "final"
+  },
+  {
+   "t": 62.86,
+   "lane": "socket",
+   "event": "bill:requested",
+   "rooms": [
+    "restaurant:{id}:kitchen",
+    "restaurant:{id}:admin"
+   ],
+   "summary": "Table 3 method=cash total=₹840.00"
+  },
+  {
+   "t": 62.86,
+   "lane": "state",
+   "entity": "payment",
+   "id": "payment_1",
+   "field": "status",
+   "value": "pending (cash)"
+  },
+  {
+   "t": 62.86,
+   "lane": "latency",
+   "name": "[phone] POST /api/bill/request → 200",
+   "ms": 14
+  },
+  {
+   "t": 66.05,
+   "lane": "message",
+   "role": "agent",
+   "text": "[admin] Mark Paid",
+   "status": "final"
+  },
+  {
+   "t": 67.01,
+   "lane": "socket",
+   "event": "bill:completed",
+   "rooms": [
+    "session:{token}",
+    "restaurant:{id}:admin"
+   ],
+   "summary": "payment completed ₹840.00"
+  },
+  {
+   "t": 67.01,
+   "lane": "state",
+   "entity": "payment",
+   "id": "payment_1",
+   "field": "status",
+   "value": "completed"
+  },
+  {
+   "t": 67.01,
+   "lane": "socket",
+   "event": "table:updated",
+   "rooms": [
+    "restaurant:{id}:admin"
+   ],
+   "summary": "table status=free"
+  },
+  {
+   "t": 67.01,
+   "lane": "latency",
+   "name": "[admin] PATCH /api/kitchen/bill/{payment_1}/complete → 200",
+   "ms": 11
+  },
+  {
+   "t": 72.78,
+   "lane": "stage",
+   "id": "totals",
+   "label": "Owner totals and GST",
+   "state": "run"
+  },
+  {
+   "t": 72.78,
+   "lane": "row",
+   "table": "GET /api/admin/reports/gst",
+   "cells": [
+    "Table 3",
+    "₹800.00",
+    "₹20.00",
+    "₹20.00",
+    "₹840.00",
+    "served"
+   ]
+  },
+  {
+   "t": 72.78,
+   "lane": "metric",
+   "key": "subtotal",
+   "value": 800,
+   "unit": "₹"
+  },
+  {
+   "t": 72.78,
+   "lane": "metric",
+   "key": "cgst_2.5pct",
+   "value": 20,
+   "unit": "₹"
+  },
+  {
+   "t": 72.78,
+   "lane": "metric",
+   "key": "sgst_2.5pct",
+   "value": 20,
+   "unit": "₹"
+  },
+  {
+   "t": 72.78,
+   "lane": "metric",
+   "key": "total",
+   "value": 840,
+   "unit": "₹"
+  },
+  {
+   "t": 72.78,
+   "lane": "metric",
+   "key": "dashboard_revenue_today",
+   "value": 840,
+   "unit": "₹"
+  },
+  {
+   "t": 72.78,
+   "lane": "metric",
+   "key": "dashboard_orders_today",
+   "value": 1
+  },
+  {
+   "t": 72.78,
+   "lane": "metric",
+   "key": "daily_report_gst_total",
+   "value": 40,
+   "unit": "₹"
+  },
+  {
+   "t": 72.78,
+   "lane": "check",
+   "name": "CGST + SGST = 5% of subtotal",
+   "result": "pass"
+  },
+  {
+   "t": 72.78,
+   "lane": "check",
+   "name": "subtotal includes Garlic modifier (2 × ₹20)",
+   "result": "pass",
+   "reason": "₹240 + ₹340 + 2×(₹50+₹20) + 2×₹40 = ₹800"
+  },
+  {
+   "t": 72.78,
+   "lane": "check",
+   "name": "bill screen line items add up to subtotal",
+   "target": "customer Bill page",
+   "result": "fail",
+   "reason": "Butter Naan line shows ₹100.00 (modifier omitted); lines sum to ₹760 vs subtotal ₹800"
+  },
+  {
+   "t": 72.78,
+   "lane": "check",
+   "name": "kitchen display reacts to bill:requested",
+   "result": "fail",
+   "reason": "event reaches the kitchen room but the kitchen page has no listener"
+  },
+  {
+   "t": 72.78,
+   "lane": "media",
+   "ref": "screens/phone-cart-tracking-bill-gst.webp",
+   "caption": "Bill with CGST/SGST split, as the guest saw it"
+  },
+  {
+   "t": 72.78,
+   "lane": "stage",
+   "id": "totals",
+   "label": "Owner totals and GST",
+   "state": "done"
+  },
+  {
+   "t": 72.78,
+   "lane": "stage",
+   "id": "order",
+   "label": "Table 3 order: phone → kitchen → owner",
+   "state": "done"
+  }
+ ]
+}
