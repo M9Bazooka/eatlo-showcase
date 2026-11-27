@@ -2,7 +2,7 @@
 
 > QR-based, multi-tenant restaurant ordering SaaS for the Indian market — scan, order, track, pay, no app required.
 
-**Live:** [eatlo.in](https://eatlo.in) &nbsp;|&nbsp; **Role:** Solo Developer / Founder &nbsp;|&nbsp; **Status:** In production, onboarding paying restaurants &nbsp;|&nbsp; **Audience:** Independent restaurants & small chains in India
+**Live:** [eatlo.in](https://eatlo.in) &nbsp;|&nbsp; **Role:** Founder & Engineer (Mar–Sep 2026) &nbsp;|&nbsp; **Status:** In production with its first restaurants in Hyderabad, now run by the Eatlo team &nbsp;|&nbsp; **Audience:** Independent restaurants & small chains in India
 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
@@ -27,7 +27,7 @@ Eatlo replaces the paper-menu-and-shouting-at-waiters experience with a QR-first
 
 What makes it interesting technically is that it's a **real-time, multi-tenant system with hard financial and regulatory constraints**: every restaurant's data must be strictly isolated, every rupee has to be tracked as an exact integer (GST math doesn't forgive floating-point drift), and the system has to stay responsive and consistent across three simultaneous live views (customer, kitchen, admin) of the same order as it moves through its lifecycle. On top of the core ordering loop, the platform layers genuinely product-shaped features — AI-assisted menu onboarding, dynamic wait-time prediction, automatic combo suggestions mined from order history, and a two-tier cancellation system that balances customer flexibility against kitchen workload.
 
-It's built and operated solo, end-to-end: schema design, API, real-time layer, three distinct front-end surfaces, deployment pipeline, and the commercial side (provisioning, billing, support) for a small but real and growing base of paying restaurants in Hyderabad.
+I built it end to end: schema design, API, real-time layer, three distinct front-end surfaces, deployment pipeline, and the commercial tooling (provisioning, billing, support) for its first restaurants in Hyderabad. I launched it on site with a three-person team (two on business development, one engineer), who have run it since I returned to the UK in September 2026.
 
 ## Key Features
 
@@ -147,7 +147,7 @@ The system is a **modular monolith**: one Express app serves four distinct front
 | AI | OpenAI `gpt-4o-mini` | Cheap, fast structured-output model — good enough for the bounded task of turning a photo/text menu into validated JSON, with strict server-side schema checking on the result |
 | Media | Cloudinary | Offloads image transformation/CDN delivery for menu photos and logos |
 | Email | Resend / Nodemailer | Transactional flows — verification, password reset, staff invites |
-| Monitoring | Sentry | Production error visibility for a solo-maintained system |
+| Monitoring | Sentry | Production error visibility for a small team |
 | Deployment | Railway (API + DB), Vercel (frontend + marketing) | Push-to-deploy pipeline suited to a small team shipping multiple times a week |
 
 ## Database Schema
@@ -366,11 +366,11 @@ The project relies on a tight, fast iteration loop (115 commits across roughly t
 - **Real-time consistency is harder than real-time delivery.** Getting an event to a socket room is the easy part; making sure the customer's tracker, the kitchen queue, and the admin dashboard all agree on an order's state — including edge cases like "the last item in an order just got cancelled, so the order itself should auto-cancel" — required careful transactional design and recalculation logic, not just `io.emit`.
 - **Money has to be an integer, always, with no exceptions.** Modelling every price, modifier, discount, and tax component as integer paise from the database schema all the way to the UI eliminated an entire category of rounding bugs that would otherwise surface as "the bill doesn't add up" — the worst possible bug for a payments-adjacent product to ship.
 - **Multi-tenancy bugs are isolation bugs, and they hide well.** A query that "happens to work" in a single-tenant demo can silently leak data across tenants in production. Building a dedicated, allow-listed ownership-check middleware as a second line of defense — independent of remembering to filter every query — was a direct response to that risk.
-- **Solo-founder constraints shape architecture, for the better.** Choosing a modular monolith over microservices, idempotent inline migrations over a separate migration pipeline, and managed services (Railway, Vercel, Cloudinary, Resend, Sentry) over self-hosted infrastructure wasn't a compromise — it's what let one person ship, operate, and support real paying customers without a platform team.
+- **Small-team constraints shape architecture, for the better.** Choosing a modular monolith over microservices, idempotent inline migrations over a separate migration pipeline, and managed services (Railway, Vercel, Cloudinary, Resend, Sentry) over self-hosted infrastructure wasn't a compromise — it's what let a very small team ship, operate and support real restaurants without a platform team.
 
 ## Status & Roadmap
 
-**Status:** In production. Live at [eatlo.in](https://eatlo.in), actively onboarding paying restaurants in Hyderabad, with continuous weekly shipping (115 commits since the initial commit).
+**Status:** In production. Live at [eatlo.in](https://eatlo.in) with its first restaurants in Hyderabad (115 commits since the initial commit). I founded Eatlo in March 2026; since September 2026 its team in India has run it.
 
 **Recently shipped:** thermal KOT/bill printing with urgency timers and audio alerts, animated landing-page feature demos, an audited and hardened cancellation/replacement system, and live payment-request syncing on the admin dashboard.
 
